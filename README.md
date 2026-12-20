@@ -27,12 +27,15 @@ ollama pull bge-m3        # ~1.2 GB
 
 # Ollama должен слушать все интерфейсы, чтобы контейнер достучался
 brew services stop ollama
-OLLAMA_HOST=0.0.0.0:11434 ollama serve   # оставить окно открытым
+
+OLLAMA_HOST=0.0.0.0:11434 ollama serve   
+
 Проверка: curl -s http://localhost:11434/v1/models.
 
 ## 2. Конфигурация
 
 cd mlops-hw-3
+
 make env.   # создаст .env из .env.example
 В .env проверь:
 dotenv
