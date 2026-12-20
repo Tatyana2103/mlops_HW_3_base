@@ -136,6 +136,7 @@ curl -s -o /dev/null -w "%{http_code}\n" \
 ## 5. Оценка и нагрузка
 
 bash
+
 make eval CONFIG=baseline      # 12 сценариев → results/eval-baseline.json
 
 make eval CONFIG=candidate     # 12 сценариев → results/eval-candidate.json
