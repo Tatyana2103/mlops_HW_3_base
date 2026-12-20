@@ -38,9 +38,9 @@ OLLAMA_HOST=0.0.0.0:11434 ollama serve   # оставить окно откры�
 
 cd mlops-hw-3
 
-make env.   # создаст .env из .env.example
+make env   # создаст .env из .env.example
 
-В .env проверь:
+В .env должно быть:
 
 dotenv
 POSTGRES_USER=nimbus
