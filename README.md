@@ -136,7 +136,7 @@ curl -s -o /dev/null -w "%{http_code}\n" \
 ## 5. Оценка и нагрузка
 
 bash
-
+```
 make eval CONFIG=baseline      # 12 сценариев → results/eval-baseline.json
 
 make eval CONFIG=candidate     # 12 сценариев → results/eval-candidate.json
@@ -144,12 +144,12 @@ make eval CONFIG=candidate     # 12 сценариев → results/eval-candidat
 make load CONFIG=baseline CONCURRENCY=1
 
 make load CONFIG=baseline CONCURRENCY=4
-
+```
 Ожидаемо: 12/12 passed для обеих версий.
 
 ## 8 Подтверждение и идемпотентность
 
-# подготовка предложения
+```# подготовка предложения
 curl -N -X POST http://127.0.0.1:8000/chat \
   -H "Authorization: Bearer alice-token-dev" \
   -H "Content-Type: application/json" \
@@ -174,6 +174,7 @@ curl -X POST http://127.0.0.1:8000/proposals/<ID>/confirm \
 docker compose exec -T db psql -U nimbus -d nimbusdesk -c \
   "SELECT count(*) FROM domain.tickets WHERE idempotency_key='create-1';"
 # → 1
+```
 
 ## 7. Тесты
 
@@ -184,7 +185,8 @@ docker compose exec -T agent pytest -q
 ## 8. Остановка
 
 bash
-
+```
 make down        # остановить контейнеры (данные сохраняются)
 
 make clean       # удалить тома (диалоги, индекс, память, обращения)
+```
