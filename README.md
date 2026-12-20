@@ -18,8 +18,11 @@ Python 3.12+ и uv (brew install uv)
 
 ## 1. Модели
 bash
+
 brew services start ollama
+
 ollama pull qwen3:8b      # ~5.2 GB
+
 ollama pull bge-m3        # ~1.2 GB
 
 # Ollama должен слушать все интерфейсы, чтобы контейнер достучался
