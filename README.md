@@ -147,7 +147,7 @@ make load CONFIG=baseline CONCURRENCY=4
 ```
 Ожидаемо: 12/12 passed для обеих версий.
 
-## 8 Подтверждение и идемпотентность
+## 6. Подтверждение и идемпотентность
 
 ```# подготовка предложения
 curl -N -X POST http://127.0.0.1:8000/chat \
@@ -175,14 +175,28 @@ docker compose exec -T db psql -U nimbus -d nimbusdesk -c \
   "SELECT count(*) FROM domain.tickets WHERE idempotency_key='create-1';"
 # → 1
 ```
+## 7. Сбой потери ответа (eval-17)
+```
+в .env: FAULT_LOST_WRITE_ONCE=1
+docker compose up -d --force-recreate domain agent
 
-## 7. Тесты
+# подготовка предложения (как в п.7)
+# первое подтверждение → 503
+# повтор с тем же ключом → тот же ticket_id
+# в domain.tickets — одна строка
+
+# выключить флаг
+# в .env: FAULT_LOST_WRITE_ONCE=0
+docker compose up -d --force-recreate domain agent
+```
+
+## 8. Тесты
 
 bash
 
 docker compose exec -T agent pytest -q
 
-## 8. Остановка
+## 9. Остановка
 
 bash
 ```
