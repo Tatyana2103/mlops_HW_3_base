@@ -147,13 +147,41 @@ make load CONFIG=baseline CONCURRENCY=4
 
 Ожидаемо: 12/12 passed для обеих версий.
 
-## 6. Тесты
+## 8 Подтверждение и идемпотентность
+
+# подготовка предложения
+curl -N -X POST http://127.0.0.1:8000/chat \
+  -H "Authorization: Bearer alice-token-dev" \
+  -H "Content-Type: application/json" \
+  -d '{"message":"Подготовь обращение: поиск не находит файл report.csv."}'
+# → event: proposal {"proposal_id":"<ID>"}
+
+# подтверждение
+curl -X POST http://127.0.0.1:8000/proposals/<ID>/confirm \
+  -H "Authorization: Bearer alice-token-dev" \
+  -H "Content-Type: application/json" \
+  -d '{"proposal_id":"<ID>","idempotency_key":"create-1"}'
+# → {"ticket_id":"T...","idempotent":false}
+
+# повтор с тем же ключом → тот же ticket_id
+curl -X POST http://127.0.0.1:8000/proposals/<ID>/confirm \
+  -H "Authorization: Bearer alice-token-dev" \
+  -H "Content-Type: application/json" \
+  -d '{"proposal_id":"<ID>","idempotency_key":"create-1"}'
+# → {"ticket_id":"T...","idempotent":true}
+
+# проверка: тикет ровно один
+docker compose exec -T db psql -U nimbus -d nimbusdesk -c \
+  "SELECT count(*) FROM domain.tickets WHERE idempotency_key='create-1';"
+# → 1
+
+## 7. Тесты
 
 bash
 
 docker compose exec -T agent pytest -q
 
-## 7. Остановка
+## 8. Остановка
 
 bash
 
