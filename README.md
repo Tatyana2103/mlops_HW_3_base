@@ -145,6 +145,8 @@ make load CONFIG=baseline CONCURRENCY=1
 
 make load CONFIG=baseline CONCURRENCY=4
 
+Ожидаемо: 12/12 passed для обеих версий.
+
 ## 6. Тесты
 
 bash
