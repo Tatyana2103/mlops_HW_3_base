@@ -131,7 +131,7 @@ def get_service_status(service_id: str, user_id: str = Depends(current_user)):
         )
 
 @app.post("/faults/lost-write-once")
-def set_fault(enabled: bool):
+def set_lost_write_once(enabled: bool):
     os.environ["FAULT_LOST_WRITE_ONCE"] = "1" if enabled else "0"
     return {"enabled": enabled}
 

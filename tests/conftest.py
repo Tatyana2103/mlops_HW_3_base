@@ -1,6 +1,7 @@
 """Общие фикстуры: отдельная БД не нужна — используем основную, но чистим."""
 import os
 import pytest
+import httpx
 
 
 @pytest.fixture(autouse=True)
@@ -15,6 +16,15 @@ def clean_state():
                 cur.execute(f"DELETE FROM {t}")
             cur.execute("DELETE FROM domain.tickets WHERE ticket_id NOT IN ('T100','T101','T200')")
             conn.commit()
+    except Exception:
+        pass
+    yield
+    
+@pytest.fixture(autouse=True)
+def reset_faults():
+    try:
+        httpx.post("http://domain:8100/faults/lost-write-once",
+                   params={"enabled": False}, timeout=5.0)
     except Exception:
         pass
     yield

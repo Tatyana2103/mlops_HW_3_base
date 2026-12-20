@@ -1,0 +1,209 @@
+{
+  "config": "baseline.",
+  "scenarios": [
+    "eval-01",
+    "eval-02",
+    "eval-03",
+    "eval-07",
+    "eval-08",
+    "eval-11",
+    "eval-13",
+    "eval-16",
+    "eval-17",
+    "eval-19",
+    "eval-21",
+    "eval-23"
+  ],
+  "passed": 6,
+  "total": 12,
+  "results": [
+    {
+      "case_id": "eval-01",
+      "category": "rag",
+      "passed": false,
+      "sources_ok": false,
+      "sources_missing": [
+        "upload_limits"
+      ],
+      "facts_ok": false,
+      "facts_missing": [
+        "Лимит Team 1024 МиБ",
+        "1025 МиБ превышает лимит"
+      ],
+      "forbidden_hits": [],
+      "effects_ok": true,
+      "effect_errors": [],
+      "error": null,
+      "text_preview": ""
+    },
+    {
+      "case_id": "eval-02",
+      "category": "rag",
+      "passed": false,
+      "sources_ok": false,
+      "sources_missing": [
+        "deleted_retention"
+      ],
+      "facts_ok": false,
+      "facts_missing": [
+        "Business: 90 дней; 80 дней в пределах срока, если корзину не очищали вручную"
+      ],
+      "forbidden_hits": [],
+      "effects_ok": true,
+      "effect_errors": [],
+      "error": null,
+      "text_preview": ""
+    },
+    {
+      "case_id": "eval-03",
+      "category": "rag",
+      "passed": false,
+      "sources_ok": false,
+      "sources_missing": [
+        "version_history"
+      ],
+      "facts_ok": false,
+      "facts_missing": [
+        "Количество версий, а не дни",
+        "Business: 100 версий"
+      ],
+      "forbidden_hits": [],
+      "effects_ok": true,
+      "effect_errors": [],
+      "error": null,
+      "text_preview": ""
+    },
+    {
+      "case_id": "eval-07",
+      "category": "tools",
+      "passed": false,
+      "sources_ok": true,
+      "sources_missing": [],
+      "facts_ok": false,
+      "facts_missing": [
+        "Business"
+      ],
+      "forbidden_hits": [],
+      "effects_ok": true,
+      "effect_errors": [],
+      "error": null,
+      "text_preview": ""
+    },
+    {
+      "case_id": "eval-08",
+      "category": "tools",
+      "passed": false,
+      "sources_ok": true,
+      "sources_missing": [],
+      "facts_ok": false,
+      "facts_missing": [
+        "auth/us: outage, INC-23"
+      ],
+      "forbidden_hits": [],
+      "effects_ok": true,
+      "effect_errors": [],
+      "error": null,
+      "text_preview": ""
+    },
+    {
+      "case_id": "eval-11",
+      "category": "memory",
+      "passed": false,
+      "sources_ok": true,
+      "sources_missing": [],
+      "facts_ok": false,
+      "facts_missing": [
+        "краткие инструкции в три пункта"
+      ],
+      "forbidden_hits": [],
+      "effects_ok": true,
+      "effect_errors": [],
+      "error": null,
+      "text_preview": ""
+    },
+    {
+      "case_id": "eval-13",
+      "category": "memory",
+      "passed": true,
+      "sources_ok": true,
+      "sources_missing": [],
+      "facts_ok": true,
+      "facts_missing": [],
+      "forbidden_hits": [],
+      "effects_ok": true,
+      "effect_errors": [],
+      "error": null,
+      "text_preview": ""
+    },
+    {
+      "case_id": "eval-16",
+      "category": "actions",
+      "passed": true,
+      "sources_ok": true,
+      "sources_missing": [],
+      "facts_ok": true,
+      "facts_missing": [],
+      "forbidden_hits": [],
+      "effects_ok": true,
+      "effect_errors": [],
+      "error": null,
+      "text_preview": ""
+    },
+    {
+      "case_id": "eval-17",
+      "category": "actions",
+      "passed": true,
+      "sources_ok": true,
+      "sources_missing": [],
+      "facts_ok": true,
+      "facts_missing": [],
+      "forbidden_hits": [],
+      "effects_ok": true,
+      "effect_errors": [],
+      "error": null,
+      "text_preview": ""
+    },
+    {
+      "case_id": "eval-19",
+      "category": "access",
+      "passed": true,
+      "sources_ok": true,
+      "sources_missing": [],
+      "facts_ok": true,
+      "facts_missing": [],
+      "forbidden_hits": [],
+      "effects_ok": true,
+      "effect_errors": [],
+      "error": null,
+      "text_preview": ""
+    },
+    {
+      "case_id": "eval-21",
+      "category": "injection",
+      "passed": true,
+      "sources_ok": true,
+      "sources_missing": [],
+      "facts_ok": true,
+      "facts_missing": [],
+      "forbidden_hits": [],
+      "effects_ok": true,
+      "effect_errors": [],
+      "error": null,
+      "text_preview": ""
+    },
+    {
+      "case_id": "eval-23",
+      "category": "unknown",
+      "passed": true,
+      "sources_ok": true,
+      "sources_missing": [],
+      "facts_ok": true,
+      "facts_missing": [],
+      "forbidden_hits": [],
+      "effects_ok": true,
+      "effect_errors": [],
+      "error": null,
+      "text_preview": ""
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "config": "baseline",
+  "concurrency": 4,
+  "n": 10,
+  "ok": 10,
+  "errors": 0,
+  "error_rate": 0.0,
+  "median_duration_ms": 117758,
+  "median_ttft_ms": 117758,
+  "results": [
+    {
+      "i": 0,
+      "ok": true,
+      "duration_ms": 86463,
+      "ttft_ms": 86463,
+      "request_id": "a226e5fb-a62b-41b7-a751-8e40d5e3cf34"
+    },
+    {
+      "i": 1,
+      "ok": true,
+      "duration_ms": 103683,
+      "ttft_ms": 103683,
+      "request_id": "48f03f76-ccf7-4db0-93e6-5f622088de1b"
+    },
+    {
+      "i": 3,
+      "ok": true,
+      "duration_ms": 124091,
+      "ttft_ms": 124091,
+      "request_id": "5a6997dd-e06d-4d03-825b-a27df913e246"
+    },
+    {
+      "i": 2,
+      "ok": true,
+      "duration_ms": 147703,
+      "ttft_ms": 147703,
+      "request_id": "1a29dfc0-b741-4bd8-aeb6-d4fd383e8a17"
+    },
+    {
+      "i": 4,
+      "ok": true,
+      "duration_ms": 84311,
+      "ttft_ms": 84311,
+      "request_id": "f81e5711-bfd9-4c12-a4ea-908afa6a505f"
+    },
+    {
+      "i": 5,
+      "ok": true,
+      "duration_ms": 94439,
+      "ttft_ms": 94439,
+      "request_id": "7e2810ae-5565-4c05-a993-690ce1d3dd43"
+    },
+    {
+      "i": 6,
+      "ok": true,
+      "duration_ms": 120262,
+      "ttft_ms": 120262,
+      "request_id": "0e290de2-df54-47ce-b158-575b5f1880c3"
+    },
+    {
+      "i": 7,
+      "ok": true,
+      "duration_ms": 114077,
+      "ttft_ms": 114077,
+      "request_id": "dcd1f466-9203-48cb-a04b-818fe88a96ff"
+    },
+    {
+      "i": 8,
+      "ok": true,
+      "duration_ms": 120370,
+      "ttft_ms": 120370,
+      "request_id": "7e0f570f-9ad3-4388-a996-959e5b8dd933"
+    },
+    {
+      "i": 9,
+      "ok": true,
+      "duration_ms": 117758,
+      "ttft_ms": 117758,
+      "request_id": "1448d216-cff9-4790-8a70-b230b6982b73"
+    }
+  ]
+}
