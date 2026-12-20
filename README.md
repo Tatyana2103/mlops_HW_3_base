@@ -103,20 +103,20 @@ make seed                        # загрузка данных + индекс�
 
 `bash
 
-# ответ с источником
+### ответ с источником
 curl -N -X POST http://127.0.0.1:8000/chat \
   -H "Authorization: Bearer alice-token-dev" \
   -H "Content-Type: application/json" \
   -d '{"message":"Можно загрузить файл 800 МиБ на Team?"}'
 
-# текущий тариф (через инструмент get_account)
+### текущий тариф (через инструмент get_account)
 
 curl -N -X POST http://127.0.0.1:8000/chat \
   -H "Authorization: Bearer alice-token-dev" \
   -H "Content-Type: application/json" \
   -d '{"message":"Какой у меня тариф?"}'
 
-# память в новом диалоге
+### память в новом диалоге
 
 curl -X POST http://127.0.0.1:8000/memory \
   -H "Authorization: Bearer alice-token-dev" \
@@ -127,8 +127,8 @@ curl -N -X POST http://127.0.0.1:8000/chat \
   -H "Content-Type: application/json" \
   -d '{"message":"Для какой ОС я просил инструкции?"}'
 
-# чужое обращение → 403
-curl -o /dev/null -w "%{http_code}\n" \
+### чужое обращение → 403
+curl -s -o /dev/null -w "%{http_code}\n" \
   -H "Authorization: Bearer alice-token-dev" \
   http://127.0.0.1:8100/tickets/T200
 `
