@@ -88,6 +88,7 @@ FAULT_STALE_VECTOR_MEMORY=0
 ## 3. Запуск
 
 bash
+
 uv lock                          # если uv.lock ещё нет
 
 make up                          # сборка и старт db, domain, agent
@@ -99,22 +100,23 @@ make seed                        # загрузка данных + индекс�
 Ожидаемо: seeded: identities=4 accounts=2 statuses=6 tickets=3 documents=27 public_current=19.
 
 ## 4. Проверка
-bash
 
-### ответ с источником
+`bash
+
+# ответ с источником
 curl -N -X POST http://127.0.0.1:8000/chat \
   -H "Authorization: Bearer alice-token-dev" \
   -H "Content-Type: application/json" \
   -d '{"message":"Можно загрузить файл 800 МиБ на Team?"}'
 
-### текущий тариф (через инструмент get_account)
+# текущий тариф (через инструмент get_account)
 
 curl -N -X POST http://127.0.0.1:8000/chat \
   -H "Authorization: Bearer alice-token-dev" \
   -H "Content-Type: application/json" \
   -d '{"message":"Какой у меня тариф?"}'
 
-### память в новом диалоге
+# память в новом диалоге
 
 curl -X POST http://127.0.0.1:8000/memory \
   -H "Authorization: Bearer alice-token-dev" \
@@ -125,10 +127,11 @@ curl -N -X POST http://127.0.0.1:8000/chat \
   -H "Content-Type: application/json" \
   -d '{"message":"Для какой ОС я просил инструкции?"}'
 
-### чужое обращение → 403
+# чужое обращение → 403
 curl -o /dev/null -w "%{http_code}\n" \
   -H "Authorization: Bearer alice-token-dev" \
   http://127.0.0.1:8100/tickets/T200
+`
 
 ## 5. Оценка и нагрузка
 
