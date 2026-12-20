@@ -30,7 +30,7 @@ ollama pull bge-m3        # ~1.2 GB
 
 brew services stop ollama
 
-OLLAMA_HOST=0.0.0.0:11434 ollama serve   
+OLLAMA_HOST=0.0.0.0:11434 ollama serve   # оставить окно открытым, перейти в другой терминал
 
 Проверка: curl -s http://localhost:11434/v1/models.
 
