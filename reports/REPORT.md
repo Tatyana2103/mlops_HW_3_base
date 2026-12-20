@@ -159,21 +159,24 @@ curl -N -X POST http://127.0.0.1:8000/chat \
 Память хранится в memory_facts (источник истины) и memory_index (векторы). При поиске — JOIN с memory_facts и проверка deleted_at IS NULL, поэтому даже при отставании индекса (stale_vector_memory) удалённый факт не попадает в контекст. Изоляция: anton видит {"facts":[]} — память alice ему недоступна.
 
 Отсутствие дублей обращения:
+
 ```
 bash
 docker compose exec -T db psql -U nimbus -d nimbusdesk -c \
   "SELECT count(*) FROM domain.tickets WHERE idempotency_key='trace-2-key';"
-```
+
 # → 1
+```
+
 Повтор подтверждения с тем же idempotency_key возвращает тот же ticket_id (идемпотентность в domain.tickets.idempotency_key UNIQUE). После сбоя lost_write_response_once повтор также возвращает прежний ticket_id, вторая строка не создаётся.
 
-Автоматические проверки:
+#### Автоматические проверки:
+
 ```
 bash
 docker compose exec -T agent pytest -q
-```
 # → 11 passed
-
+```
 Покрывают: доступ (test_auth.py), подтверждение и идемпотентность (test_confirm.py), память (test_memory.py), валидацию инструментов (test_tools.py), RAG (test_rag.py), потерю ответа после записи (test_lost_write.py). Выполняются с имитатором/тестовыми зависимостями без ключа внешнего провайдера.
 
-text
+
