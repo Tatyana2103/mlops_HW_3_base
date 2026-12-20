@@ -180,7 +180,7 @@ docker compose exec -T db psql -U nimbus -d nimbusdesk -c \
 в .env: FAULT_LOST_WRITE_ONCE=1
 docker compose up -d --force-recreate domain agent
 
-# подготовка предложения (как в п.7)
+# подготовка предложения (как в п.6)
 # первое подтверждение → 503
 # повтор с тем же ключом → тот же ticket_id
 # в domain.tickets — одна строка
